@@ -17,19 +17,20 @@ metodosnumericos/
 ├── IntegracaoNumerica/
 │   ├── trapezio_repetido.py
 │   ├── simpson_1.py
+│   ├── interface.py
 │   └── README.md
 │
 ├── InterpolacaoPolinomial/
 │   ├── definicao.py
-│   ├── lagrange.py
 │   ├── polinomio_newton.py
+│   ├── interface.py
 │   └── README.md
 │
 ├── SistemasLineares/
 │   ├── eliminacao_gauss.py
 │   ├── fatoracao_lu.py
 │   ├── gauss_jacobi.py
-│   ├── gauss_seidel.py
+│   ├── interface.py
 │   └── README.md
 │
 ├── ZerosDeFuncoes/
@@ -48,12 +49,10 @@ Cada pasta contém as implementações relacionadas a uma área específica dos 
 **Sistemas Lineares**
 - Eliminação de Gauss;
 - Fatoração LU;
-- Gauss-Jacobi;
-- Gauss-Seidel.
+- Gauss-Jacobi.
 
 **Interpolação Polinomial**
 - Interpolação por definição;
-- Interpolação de Lagrange;
 - Interpolação de Newton.
 
 **Ajuste de Curvas**
@@ -96,23 +95,20 @@ pip install streamlit plotly sympy numpy pandas tabulate
 
 3. Para executar uma implementação, consulte o README da pasta correspondente. Cada módulo possui suas próprias instruções de execução.
 
-4. Para abrir as interfaces gráficas disponíveis:
+4. Para abrir as interfaces gráficas disponíveis, execute o comando correspondente na raiz do projeto:
 
 ```bash
 streamlit run AjusteCurvas/interface.py
-```
-
-Para a interface de zeros de funções:
-
-```bash
+streamlit run IntegracaoNumerica/interface.py
+streamlit run InterpolacaoPolinomial/interface.py
+streamlit run SistemasLineares/interface.py
 streamlit run ZerosDeFuncoes/interface.py
 ```
 
 ## OBSERVAÇÕES
 
 - Os programas podem ser executados individualmente, conforme as instruções de cada pasta.
-- As interfaces gráficas estão disponíveis para os métodos de ajuste de curvas e zeros de funções.
-- Os demais métodos possuem execução pelo terminal.
+- Todas as categorias possuem uma interface gráfica simples para entrada de dados e apresentação dos resultados.
 - Os módulos compartilham funções quando necessário, evitando a repetição de implementações.
 
 ---
