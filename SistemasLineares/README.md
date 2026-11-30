@@ -2,7 +2,7 @@
 
 Trabalho da disciplina de Métodos Numéricos Computacionais (UFSM).
 
-Implementação de três métodos numéricos para resolução de sistemas de equações lineares em Python: Eliminação de Gauss, Fatoração LU, Gauss-Jacobi.
+Implementação de três métodos numéricos para resolução de sistemas de equações lineares em Python: Eliminação de Gauss, Fatoração LU e Gauss-Jacobi.
 
 ## MÉTODOS IMPLEMENTADOS
 
@@ -18,14 +18,9 @@ SistemasLineares/
 ├── eliminacao_gauss.py
 ├── fatoracao_lu.py
 ├── gauss_jacobi.py
+├── interface.py
 └── README.md
 ```
-
-**Arquivos principais:**
-
-- `eliminacao_gauss.py` — implementação da eliminação de Gauss, incluindo montagem da matriz aumentada, pivoteamento e substituição retroativa.
-- `fatoracao_lu.py` — implementação da fatoração LU, com matrizes L, U e P, além das substituições progressiva e regressiva.
-- `gauss_jacobi.py` — implementação do método iterativo de Gauss-Jacobi.
 
 ## COMO RODAR
 
@@ -36,34 +31,25 @@ git clone https://github.com/guusther/metodosnumericos
 cd metodosnumericos
 ```
 
-2. Não é necessário instalar bibliotecas externas para executar os métodos desta pasta. As implementações utilizam recursos da biblioteca padrão do Python.
+2. Para executar os métodos pelo terminal, não é necessário instalar bibliotecas externas. As implementações utilizam recursos da biblioteca padrão do Python.
 
-3. Execute o método desejado pelo terminal:
-
-**Eliminação de Gauss**
+3. Para abrir a interface gráfica, instale o Streamlit:
 
 ```bash
-python SistemasLineares/eliminacao_gauss.py
+pip install streamlit
 ```
 
-**Fatoração LU**
+4. Execute, na raiz do projeto:
 
 ```bash
-python SistemasLineares/fatoracao_lu.py
+streamlit run SistemasLineares/interface.py
 ```
 
-**Gauss-Jacobi**
-
-```bash
-python SistemasLineares/gauss_jacobi.py
-```
-
+5. Na interface, escolha o método, informe o número de incógnitas, preencha os coeficientes da matriz A e os termos independentes do vetor b. Depois, clique em **Resolver sistema**.
 
 ## OBSERVAÇÕES
 
-- Os programas solicitam os coeficientes das equações e os termos independentes do sistema.
+- Os sistemas inseridos na interface devem ser quadrados, com o mesmo número de equações e incógnitas.
 - A Eliminação de Gauss e a Fatoração LU utilizam pivoteamento parcial.
-- O método de Gauss-Jacobi utiliza aproximações iniciais iguais a zero.
-- Os métodos iterativos utilizam tolerância de `0.0001` e limite de 1000 iterações.
-- Os métodos iterativos podem não convergir para todos os sistemas.
-
+- O método de Gauss-Jacobi utiliza aproximações iniciais iguais a zero, tolerância de `0.0001` e limite de 1000 iterações.
+- O método de Gauss-Jacobi pode não convergir para todos os sistemas.
